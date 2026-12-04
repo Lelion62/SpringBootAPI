@@ -95,7 +95,7 @@
             <scope>runtime</scope>
         </dependency>
 
-        <!-- Swagger / OpenAPI (springdoc 3.x pour Spring Boot 4.x) -->
+        <!-- Swagger / OpenAPI (springdoc 3.x for Spring Boot 4.x) -->
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>

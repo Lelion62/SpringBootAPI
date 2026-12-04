@@ -13,19 +13,19 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: create-drop # ou update
+      ddl-auto: create-drop # or update
     show-sql: true
     properties:
       hibernate:
         format_sql: true
     open-in-view: false
 
-# Configuration JWT
+# JWT configuration
 jwt:
   secret: ${JWT_SECRET:mSi6aDUVAp4qBwAkm0H7XrNVOTVM1DsvgMXmm74kjFw=}
   expiration: 3600000
 
-# Utilisateur temporaire pour les tests
+# Temporary user for tests
 app:
   security:
     username: ${AUTH_USERNAME:admin}

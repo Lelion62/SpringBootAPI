@@ -14,8 +14,8 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 
 /**
- * Configuration de Swagger : accès public à l'interface et au contrat OpenAPI,
- * et déclaration du Bearer JWT pour le bouton « Authorize ».
+ * Swagger configuration: public access to the UI and the OpenAPI contract,
+ * and declaration of the Bearer JWT scheme for the "Authorize" button.
  */
 @Configuration
 public class SwaggerConfig {
@@ -23,8 +23,8 @@ public class SwaggerConfig {
     private static final String SECURITY_SCHEME = "bearerAuth";
 
     /**
-     * Chaîne de sécurité dédiée, appliquée uniquement aux URLs Swagger.
-     * Les autres requêtes continuent à passer par la chaîne de SecurityConfig.
+     * Dedicated security chain applied only to Swagger URLs.
+     * All other requests still go through the chain defined in SecurityConfig.
      */
     @Bean
     @Order(1)
@@ -45,7 +45,7 @@ public class SwaggerConfig {
     }
 
     /**
-     * Informations générales et schéma de sécurité JWT affichés dans Swagger UI.
+     * General information and JWT security scheme displayed in Swagger UI.
      */
     @Bean
     public OpenAPI openAPI() {

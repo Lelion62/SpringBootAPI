@@ -52,7 +52,7 @@ public class BaseSpringBootApplication {
                 car = carRepository.findAll().getFirst();
             }
 
-            // Création de la relation ManyToMany
+            // Create the ManyToMany relationship
             if (!car.getFilms().contains(film)) {
                 car.getFilms().add(film);
                 carRepository.save(car);

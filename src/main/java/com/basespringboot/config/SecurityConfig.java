@@ -42,7 +42,7 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
-    // Utilisateur temporaire pour les tests
+    // Temporary user for tests
     @Bean
     public UserDetailsService userDetailsService(
             PasswordEncoder passwordEncoder,
@@ -86,8 +86,8 @@ public class SecurityConfig {
                         .anyRequest().authenticated()
                 )
 
-                // Un appel sans token est une absence d'authentification (401),
-                // pas un refus d'autorisation (403).
+                // A request without a token is an authentication failure (401),
+                // not an authorization refusal (403).
                 .exceptionHandling(ex -> ex.authenticationEntryPoint(
                         (request, response, authException) -> {
                             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);

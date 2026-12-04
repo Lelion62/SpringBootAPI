@@ -22,7 +22,7 @@ runtime:
   scripts:
     - type: after-response
       code: |-
-        // Stocke le JWT pour toutes les requêtes suivantes de la collection
+        // Store the JWT for all subsequent requests in the collection
         if (res.body && res.body.token) {
           bru.setVar("token", res.body.token);
         }
