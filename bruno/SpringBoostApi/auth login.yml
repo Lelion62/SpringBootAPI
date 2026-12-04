@@ -1,11 +1,14 @@
 info:
   name: auth login
   type: http
-  seq: 10
+  seq: 0
 
 http:
   method: POST
   url: http://localhost:8084/auth/login
+  headers:
+    - name: Content-Type
+      value: application/json
   body:
     type: json
     data: |-
@@ -13,7 +16,24 @@ http:
         "username": "admin",
         "password": "password"
       }
-  auth: inherit
+  auth: none
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        // Stocke le JWT pour toutes les requêtes suivantes de la collection
+        if (res.body && res.body.token) {
+          bru.setVar("token", res.body.token);
+        }
+    - type: tests
+      code: |-
+        test("login returns 200", function() {
+          expect(res.getStatus()).to.equal(200);
+        });
+        test("login returns a token", function() {
+          expect(res.getBody()).to.have.property("token");
+        });
 
 settings:
   encodeUrl: true

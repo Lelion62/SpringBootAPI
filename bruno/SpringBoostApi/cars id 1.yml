@@ -8,7 +8,7 @@ http:
   url: http://localhost:8084/cars/1
   headers:
     - name: Authorization
-      value: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc5NjM4NDU5MCwiZXhwIjoxNzk2Mzg4MTkwfQ.GTSotfcvJkuGwGAh8kwERE5PxtIWR9Hf8jP6kkbYDp0
+      value: Bearer {{token}}
   auth: inherit
 
 settings:
