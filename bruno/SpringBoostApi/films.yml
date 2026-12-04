@@ -6,6 +6,9 @@ info:
 http:
   method: GET
   url: http://localhost:8084/films
+  headers:
+    - name: Authorization
+      value: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc5NjM4NDU5MCwiZXhwIjoxNzk2Mzg4MTkwfQ.GTSotfcvJkuGwGAh8kwERE5PxtIWR9Hf8jP6kkbYDp0
   auth: inherit
 
 settings:

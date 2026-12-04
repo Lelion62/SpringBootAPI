@@ -22,11 +22,11 @@ spring:
 
 # Configuration JWT
 jwt:
-  secret: ${JWT_SECRET}
+  secret: ${JWT_SECRET:mSi6aDUVAp4qBwAkm0H7XrNVOTVM1DsvgMXmm74kjFw=}
   expiration: 3600000
 
 # Utilisateur temporaire pour les tests
 app:
   security:
     username: ${AUTH_USERNAME:admin}
-    password: ${AUTH_PASSWORD:change-me}
+    password: ${AUTH_PASSWORD:password}
